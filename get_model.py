@@ -1,4 +1,4 @@
-from torch.fx.experimental.symbolic_shapes import lru_cache
+from functools import lru_cache
 from transformers import AutoTokenizer, AutoModelForCausalLM
 
 @lru_cache

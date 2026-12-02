@@ -4,6 +4,7 @@ from get_model import get_model
 
 model,tokenizer = get_model()
 device = "cuda" if torch.cuda.is_available() else "cpu"
+model.to(device)
 
 def generate_text(
         prompt,
@@ -12,7 +13,6 @@ def generate_text(
         top_k=50,
         top_p=0.8
 ):
-    model.to(device)
     inputs = tokenizer(prompt, return_tensors="pt").to(device)
 
     with torch.no_grad():
@@ -33,7 +33,7 @@ def generate_text(
 
 def get_results(
    params: dict,
-   prompt: str = "What is your favorite food?"
+   prompt: str = "Какая у тебя любимая еда?"
 ):
     for k,v in params.items():
         print(f"{k} experiments")
@@ -47,8 +47,8 @@ def get_results(
 
 if __name__ == "__main__":
     params = {
-        "temperatures": (0.2, 0.8, 1.5),
-        "top_ks": (5, 100, 150),
-        "top_ps": (0.1, 0.5, 0.95)
+        "temperature": (0.2, 0.8, 1.5),
+        "top_k": (5, 100, 150),
+        "top_p": (0.1, 0.5, 0.95)
     }
     get_results(params=params)
