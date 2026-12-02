@@ -33,7 +33,7 @@ def generate_text(
 
 def get_results(
    params: dict,
-   prompt: str = "Какая у тебя любимая еда?"
+   prompt: str = "Человек это"
 ):
     for k,v in params.items():
         print(f"{k} experiments")
