@@ -45,10 +45,56 @@ def get_results(
             print(f"{k}={value}: {result}")
         print("-------------------------------------")
 
+
+def run_prompt_engineering():
+    prompts = {
+        "Продолжение истории": (
+            "Старый маяк на краю утеса не зажигался уже двадцать лет, "
+            "но этой штормовой ночью смотритель вдруг увидел в окне"
+        ),
+        "Деловое письмо": (
+            "Тема: Перенос рабочей встречи.\n"
+            "Уважаемый Алексей Викторович!\n"
+            "Пишу Вам, чтобы сообщить, что наша завтрашняя встреча"
+        ),
+        "Диалог": (
+            "Диалог в кофейне.\n"
+            "Бариста: Доброе утро! Что будете заказывать?\n"
+            "Клиент: Привет! Сделайте мне, пожалуйста,"
+        )
+    }
+
+    print("=== ЭКСПЕРИМЕНТ 2.1: Разные задачи (стандартные параметры) ===")
+    for task_name, prompt_text in prompts.items():
+        print(f"\n--- Задача: {task_name} ---")
+        print(generate_text(prompt=prompt_text, temperature=0.7, top_p=0.9))
+
+    print("\n=== ЭКСПЕРИМЕНТ 2.2: Один промпт с разными параметрами ===")
+    test_prompt = prompts["Продолжение истории"]
+
+    configs = [
+        {"name": "Строгий/предсказуемый", "temperature": 0.2, "top_k": 10, "top_p": 0.5},
+        {"name": "Сбалансированный", "temperature": 0.7, "top_k": 50, "top_p": 0.9},
+        {"name": "Креативный/хаотичный", "temperature": 1.3, "top_k": 100, "top_p": 0.95},
+    ]
+
+    for cfg in configs:
+        print(f"\n--- Режим: {cfg['name']} (temp={cfg['temperature']}, top_k={cfg['top_k']}, top_p={cfg['top_p']}) ---")
+        print(generate_text(
+            prompt=test_prompt,
+            temperature=cfg["temperature"],
+            top_k=cfg["top_k"],
+            top_p=cfg["top_p"]
+        ))
+
+
 if __name__ == "__main__":
     params = {
         "temperature": (0.2, 0.8, 1.5),
         "top_k": (5, 100, 150),
         "top_p": (0.1, 0.5, 0.95)
     }
+    print("=== ЭКСПЕРИМЕНТ 1 ===")
     get_results(params=params)
+    print()
+    run_prompt_engineering()
