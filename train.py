@@ -5,8 +5,11 @@ from transformers import (
     Trainer,
     TrainingArguments,
 )
+from pathlib import Path
 from get_model import get_model
 
+path = Path(__file__).parent / "rugpt3-jokes"
+string_path = str(path)
 
 def generate_sample(model, tokenizer, device, prompt: str) -> str:
     inputs = tokenizer(prompt, return_tensors="pt").to(device)
@@ -27,18 +30,16 @@ def generate_sample(model, tokenizer, device, prompt: str) -> str:
 
 def run_finetuning(
     dataset_path: str = "data/dataset.txt",
-    output_dir: str = "./rugpt3-jokes"
+    output_dir: str = string_path
 ):
     model, tokenizer = get_model()
     device = "cuda" if torch.cuda.is_available() else "cpu"
     model.to(device)
 
     test_prompts = [
-        "Штирлиц",
-        "Заходит как-то",
-        "Приходит программист",
-        "— Доктор,",
-        "Приходит студент на экзамен"
+        "Привет",
+        "Какая",
+        "Вышел"
     ]
 
     print("=== ДО ДООБУЧЕНИЯ ===")
@@ -97,4 +98,5 @@ def run_finetuning(
 
 
 if __name__ == "__main__":
-    run_finetuning()
+    # run_finetuning()
+    print(path)
