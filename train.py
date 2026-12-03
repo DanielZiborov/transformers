@@ -67,7 +67,6 @@ def run_finetuning(
     # Оптимальные настройки для маленького датасета (~35-50 примеров)
     training_args = TrainingArguments(
         output_dir=output_dir,
-        overwrite_output_dir=True,
         num_train_epochs=25,            # Оптимально для ~35 коротких текстов
         per_device_train_batch_size=4,
         learning_rate=3e-5,             # Аккуратный шаг, чтобы не сломать язык
