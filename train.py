@@ -8,7 +8,8 @@ from transformers import (
 from pathlib import Path
 from get_model import get_model
 
-path = Path(__file__).parent / "rugpt3-jokes"
+path = Path(__file__).resolve().parent / "rugpt3-jokes"
+path.mkdir(parents=True, exist_ok=True)
 string_path = str(path)
 
 def generate_sample(model, tokenizer, device, prompt: str) -> str:
